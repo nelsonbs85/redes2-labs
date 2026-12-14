@@ -41,6 +41,14 @@ topology:
       kind: linux
       exec:
         - ip addr add 192.168.20.14/24 dev eth1
+    h5:
+      kind: linux
+      exec:
+        - ip addr add 192.168.30.15/24 dev eth1
+    h6:
+      kind: linux
+      exec:
+        - ip addr add 192.168.30.16/24 dev eth1
 
   links:
     - endpoints: ["sw1:eth1", "h1:eth1"]
@@ -48,3 +56,5 @@ topology:
     - endpoints: ["sw2:eth1", "h3:eth1"]
     - endpoints: ["sw2:eth2", "h4:eth1"]
     - endpoints: ["sw1:eth3", "sw2:eth3"]
+    - endpoints: ["sw1:eth4", "h5:eth1"]
+    - endpoints: ["sw2:eth4", "h6:eth1"]

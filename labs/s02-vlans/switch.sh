@@ -8,7 +8,7 @@ set -e
 ip link add br0 type bridge vlan_filtering 1
 ip link set br0 up
 
-for p in eth1 eth2 eth3; do
+for p in eth1 eth2 eth3 eth4; do
   ip link set "$p" master br0
   ip link set "$p" up
   bridge vlan del dev "$p" vid 1        # quitamos la VLAN 1 por defecto
@@ -17,7 +17,9 @@ done
 # Puertos de acceso: pvid = VLAN nativa del puerto, untagged = sale sin etiqueta
 bridge vlan add dev eth1 vid 10 pvid untagged
 bridge vlan add dev eth2 vid 20 pvid untagged
+bridge vlan add dev eth4 vid 30 pvid untagged
 
 # Puerto troncal: las VLAN viajan etiquetadas
 bridge vlan add dev eth3 vid 10
 bridge vlan add dev eth3 vid 20
+bridge vlan add dev eth3 vid 30
